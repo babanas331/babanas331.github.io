@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>babanas331 · projects</title>
+<meta name="description" content="Open-source projects: a free PDF editor, ESP32 robots and gadgets, a whole fly-brain simulation and honest market research.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237d86ff'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='Segoe UI,Arial' font-weight='700' fill='white'%3Eb%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d0f14;--panel:#151922;--line:#232a36;--text:#e8ecf3;--mute:#98a2b3;--acc:#7d86ff;--acc2:#4fd1c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 26px;position:relative}
+header:before{content:"";position:absolute;inset:-120px 0 auto 0;height:420px;background:radial-gradient(600px 260px at 20% 30%,rgba(125,134,255,.22),transparent 70%),radial-gradient(500px 240px at 80% 10%,rgba(79,209,197,.14),transparent 70%);z-index:-1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;color:#fff}
+.tools{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--acc)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-.8px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:clamp(16px,2vw,19px);max-width:720px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:26px;color:var(--mute);font-size:14px}
+.stats b{display:block;color:var(--text);font-size:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;padding-bottom:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#38405a}
+.card.hide{display:none}
+.shot{aspect-ratio:16/10;background:#0a0c10;overflow:hidden;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.contain img{object-fit:contain;background:#fff}
+.badge{position:absolute;left:12px;top:12px;background:rgba(13,15,20,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);padding:3px 10px;border-radius:999px;font-size:12px;color:#cfd6e4}
+.body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{margin:0;font-size:20px;letter-spacing:-.2px}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:12px;color:#b9c2d3;background:#1c2230;border-radius:6px;padding:2px 8px}
+.links{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.links a{font-size:14px;text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line)}
+.links a.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.links a:hover{border-color:var(--acc)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+[data-tr]{display:none}
+html[lang=tr] [data-en]{display:none}
+html[lang=tr] [data-tr]{display:revert}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#"><i>b</i>babanas331</a>
+   <div class="tools">
+    <button class="btn" id="lang" aria-label="Language">TR</button>
+    <a class="btn" href="https://github.com/babanas331" rel="noopener">GitHub ↗</a>
+   </div>
+  </div>
+  <h1><span data-en>Things I built,</span><span data-tr>Yaptığım şeyler,</span><br><b data-en>all open source.</b><b data-tr>hepsi açık kaynak.</b></h1>
+  <p class="lead" data-en>A free PDF editor, a talking desk robot, a pocket multi-radio gadget, a simulation of a whole fly brain, and honest trading research. Each project explains how it was made, with exact parts, code and results.</p>
+  <p class="lead" data-tr>Ücretsiz bir PDF düzenleyici, konuşan bir masa robotu, cep boyu çok radyolu bir cihaz, bütün bir sinek beyninin simülasyonu ve dürüst borsa araştırmaları. Her proje nasıl yapıldığını parça parça, koduyla ve sonuçlarıyla anlatıyor.</p>
+  <div class="stats">
+   <div><b>8</b><span data-en>projects</span><span data-tr>proje</span></div>
+   <div><b>139k</b><span data-en>simulated neurons</span><span data-tr>simüle nöron</span></div>
+   <div><b>2</b><span data-en>ESP32 builds</span><span data-tr>ESP32 cihazı</span></div>
+   <div><b>EN · TR</b><span data-en>docs in both languages</span><span data-tr>iki dilde belge</span></div>
+  </div>
+  <div class="filters" id="filters">
+   <button class="btn on" data-f="all"><span data-en>All</span><span data-tr>Hepsi</span></button>
+   <button class="btn" data-f="app"><span data-en>Apps</span><span data-tr>Uygulamalar</span></button>
+   <button class="btn" data-f="hw"><span data-en>Hardware</span><span data-tr>Donanım</span></button>
+   <button class="btn" data-f="sci"><span data-en>Science</span><span data-tr>Bilim</span></button>
+   <button class="btn" data-f="mkt"><span data-en>Markets</span><span data-tr>Borsa</span></button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="grid">
+
+  <article class="card" data-c="app">
+   <div class="shot"><img src="img/pdf.jpg" alt="PDF editor editing a paragraph" loading="lazy"><span class="badge">Windows · Electron</span></div>
+   <div class="body">
+    <h2>PDF-TURKİSHMAFİABOSS</h2>
+    <p data-en>Click any paragraph in a PDF and retype it, so the old text is truly replaced. Also does OCR, signatures and page tools, and opens Word, Excel and UDF files. Free, offline, no watermark.</p>
+    <p data-tr>PDF'te herhangi bir paragrafa tıkla, yeniden yaz; eski yazı gerçekten değişir. OCR, imza, sayfa araçları; Word, Excel ve UDF açar. Ücretsiz, çevrimdışı, filigransız.</p>
+    <div class="tags"><span>Electron</span><span>MuPDF</span><span>Tesseract OCR</span><span>AGPL-3.0</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/pdf-turkishmafiaboss/releases/latest" rel="noopener"><span data-en>⬇ Download</span><span data-tr>⬇ İndir</span></a><a href="https://github.com/babanas331/pdf-turkishmafiaboss" rel="noopener">GitHub</a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="hw">
+   <div class="shot"><img src="img/robot.jpg" alt="3D-printed desk robot" loading="lazy"><span class="badge">ESP32-S3 · 3D print</span></div>
+   <div class="body">
+    <h2>Desk Robot Buddy</h2>
+    <p data-en>A ~230 g two-legged robot you can talk to in Turkish or English. It runs the wake word on the chip and uses Gemini for the conversation. Every part, pin, wire and printed piece is documented.</p>
+    <p data-tr>Türkçe ya da İngilizce konuşabildiğin ~230 g'lık iki bacaklı robot. Uyandırma kelimesini çipin üstünde algılar, sohbet için Gemini kullanır. Her parça, pin, kablo ve baskı belgelendi.</p>
+    <div class="tags"><span>ESP32-S3</span><span>Gemini</span><span>MG90S</span><span>PS4 pad</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/desk-robot-buddy" rel="noopener"><span data-en>See the build</span><span data-tr>Yapımını gör</span></a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="hw">
+   <div class="shot"><img src="img/pentrix.jpg" alt="ESP32 Pentrix device" loading="lazy"><span class="badge">ESP32-S3 · 6 radios</span></div>
+   <div class="body">
+    <h2>ESP32 Pentrix</h2>
+    <p data-en>A Flipper-style gadget built from cheap modules. It covers Wi-Fi, BLE, NFC, 433 MHz, 2.4 GHz and IR. You can use my own menu firmware or a ready board profile for Bruce.</p>
+    <p data-tr>Ucuz modüllerle yapılmış Flipper tarzı cihaz: Wi-Fi, BLE, NFC, 433 MHz, 2,4 GHz, IR. Kendi menü yazılımım ya da Bruce için hazır kart profiliyle çalışır.</p>
+    <div class="tags"><span>CC1101</span><span>nRF24</span><span>PN532</span><span>Bruce</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/esp32-pentrix" rel="noopener"><span data-en>See the build</span><span data-tr>Yapımını gör</span></a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="sci">
+   <div class="shot"><img src="img/fly.jpg" alt="Virtual fly and its live brain activity" loading="lazy"><span class="badge">Python · GPU</span></div>
+   <div class="body">
+    <h2>Fly Brain Sim</h2>
+    <p data-en>A complete fruit-fly connectome with 139,000 real neurons drives a physics-simulated fly. You can watch it see, smell, taste and walk live in your browser.</p>
+    <p data-tr>139.000 gerçek nöronlu tam sinek bağlantı haritası, fizik simülasyonundaki bir sineği yönetiyor. Görmesini, koklamasını, tatmasını ve yürümesini tarayıcıda canlı izle.</p>
+    <div class="tags"><span>FlyWire</span><span>Brian2</span><span>PyTorch</span><span>MuJoCo</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/fly-brain-sim" rel="noopener"><span data-en>Explore</span><span data-tr>İncele</span></a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="mkt">
+   <div class="shot"><img src="img/bist.jpg" alt="BIST signal web app" loading="lazy"><span class="badge">Netlify · Telegram</span></div>
+   <div class="body">
+    <h2>BIST Signal</h2>
+    <p data-en>A serverless Borsa İstanbul scanner on a free plan. It checks the market every 2 minutes and sends Telegram alerts, and every trade comes with a "why?". Not investment advice.</p>
+    <p data-tr>Ücretsiz planda çalışan sunucusuz Borsa İstanbul tarayıcısı: 2 dakikada bir tarama, Telegram bildirimi ve her işlemde "neden?" açıklaması. Yatırım tavsiyesi değildir.</p>
+    <div class="tags"><span>Netlify Functions</span><span>Node</span><span>Telegram</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/bist-signal" rel="noopener"><span data-en>See the code</span><span data-tr>Koda bak</span></a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="mkt">
+   <div class="shot contain"><img src="img/market.jpg" alt="Overnight effect chart" loading="lazy"><span class="badge">Backtests</span></div>
+   <div class="body">
+    <h2>Market Research</h2>
+    <p data-en>Full backtests on BIST, US microcaps, crypto and gold, including the ideas that failed. One effect held up: overnight returns.</p>
+    <p data-tr>BIST, ABD mikro hisseleri, kripto ve altın üzerinde tam testler; tutmayan fikirler dahil. Gerçekten tutan tek etki: gece getirisi.</p>
+    <div class="tags"><span>Pine Script</span><span>Python</span><span>TradingView</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/market-research" rel="noopener"><span data-en>Read the results</span><span data-tr>Sonuçları oku</span></a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="app">
+   <div class="shot"><img src="img/accept.jpg" alt="Auto-accept finding the accept button" loading="lazy"><span class="badge">Windows · C#</span></div>
+   <div class="body">
+    <h2>Game Auto-Accept</h2>
+    <p data-en>Never miss a match pop-up in League of Legends, TFT or CS2 again. It is one tiny C# file, needs no install, and never overrides a decline.</p>
+    <p data-tr>League of Legends, TFT ve CS2'de maç bulundu penceresini bir daha kaçırma. Tek küçük C# dosyası, kurulum yok, reddettiğin maçı kabul etmez.</p>
+    <div class="tags"><span>C#</span><span>LCU API</span><span>Image matching</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/game-auto-accept" rel="noopener">GitHub</a></div>
+   </div>
+  </article>
+
+  <article class="card" data-c="app">
+   <div class="shot contain"><img src="img/dpi.jpg" alt="DNS flow diagram" loading="lazy"><span class="badge">Windows · Tray</span></div>
+   <div class="body">
+    <h2>GoodbyeDPI Tray</h2>
+    <p data-en>Runs GoodbyeDPI hidden in the tray and starts it with Windows. It uses encrypted Quad9 DNS instead of sending every lookup to Yandex.</p>
+    <p data-tr>GoodbyeDPI'ı tepside gizli çalıştırır, Windows'la açılır. Her DNS sorgusunu Yandex'e göndermek yerine şifreli Quad9 kullanır.</p>
+    <div class="tags"><span>C#</span><span>DoH</span><span>Quad9</span><span>Privacy</span></div>
+    <div class="links"><a class="main" href="https://github.com/babanas331/goodbyedpi-tray" rel="noopener">GitHub</a></div>
+   </div>
+  </article>
+
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span data-en>Made with curiosity. Code is MIT/AGPL, see each repo.</span><span data-tr>Merakla yapıldı. Kodlar MIT/AGPL, ayrıntı her repoda.</span>
+  <a href="https://github.com/babanas331" rel="noopener">github.com/babanas331</a>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement, btn=document.getElementById('lang');
+  function set(l){html.lang=l;btn.textContent=l==='tr'?'EN':'TR';try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en'));
+  btn.onclick=function(){set(html.lang==='tr'?'en':'tr')};
+  var fs=document.querySelectorAll('#filters .btn'), cards=document.querySelectorAll('.card');
+  fs.forEach(function(b){b.onclick=function(){
+    fs.forEach(function(x){x.classList.toggle('on',x===b)});
+    var f=b.dataset.f; cards.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f)});
+  }});
+})();
+</script>
+</body>
+</html>
